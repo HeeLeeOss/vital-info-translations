@@ -19,6 +19,11 @@
 >    — *PENDENTE* (não pode ser feita por uma IA).
 > 2. **Conferência ao vivo da fonte e da licença** (URL, versão/data, captura/hash) — *PENDENTE*:
 >    este rascunho foi redigido **sem acesso à internet** nesta sessão (ver §2 "Proveniência").
+>    Para fontes da OMS, essa conferência é **deliberadamente reservada a um(a) revisor(a)
+>    humano(a)** pelo próprio projeto — ver §3.1 e a tarefa
+>    `vital-info-translations-license-confirm-restricted-001` (risco: **alto**, *held*).
+>
+> **Versão do rascunho:** 2026-07-24 · **Estado:** rascunho pendente de revisão (não distribuir).
 
 ---
 
@@ -26,10 +31,10 @@
 
 | # | Critério (pt-BR) | Situação | Observação |
 |---|------------------|----------|------------|
-| 1 | Orientação-fonte traduzida integralmente e com exatidão | ⚠️ Rascunho | Traduzido a partir do conteúdo **estável e amplamente publicado** da nota descriptiva da OMS *"Dengue and severe dengue"*. **Números, recomendações de vacinação e redação devem ser conferidos palavra por palavra com a fonte ao vivo** antes da entrega. |
+| 1 | Orientação-fonte traduzida integralmente e com exatidão | ⚠️ Rascunho | Traduzido a partir do conteúdo **estável e amplamente publicado** da nota descritiva da OMS *"Dengue and severe dengue"*. Seções cobertas: dados principais, panorama, sintomas, sinais de alarme, diagnóstico/tratamento, transmissão, vacinação, prevenção/controle, resposta da OMS. **Lacunas conhecidas em §2.1** (carga global; vacinação nomeada). **Números e redação devem ser conferidos palavra por palavra com a fonte ao vivo** antes da entrega. |
 | 2 | Terminologia médica preservada | ✅ Atendido (a confirmar na revisão) | Nomes latinos em itálico (*Aedes aegypti*), siglas (DENV, AINEs), medicamentos e unidades preservados; ver glossário (§6). |
 | 3 | Revisão por revisor(a) qualificado(a) de pt-BR (risco: médio) | ❌ **PENDENTE** | Portão obrigatório. Conteúdo crítico de segurança (ver §7) exige **dois revisores independentes**. |
-| 4 | Licença da fonte verificada + atribuição/aviso registrados | ⚠️ Parcial | **Família de licença e aviso registrados** (OMS: CC BY-NC-SA 3.0 IGO + aviso de tradução obrigatório). **Captura ao vivo (URL/data/hash) PENDENTE**. **Não** relicenciado como CC-BY. |
+| 4 | Licença da fonte verificada + atribuição/aviso registrados | ✅ (a) cumprida · ❌ (b) retida | **(a)** Licença, atribuição canônica e aviso de tradução registrados **verbatim**; tradução/derivadas **permitidas**; **não** relicenciado como CC-BY (mantido CC BY-NC-SA 3.0 IGO). **(b)** Captura ao vivo + `sha256` + Wayback é **tarefa humana retida** por decisão do projeto, não omissão deste rascunho. Ver a cadeia completa em **§3.1**. |
 
 > Marque os itens ❌/⚠️ como concluídos **somente** após a revisão humana qualificada e a
 > conferência ao vivo da fonte/licença.
@@ -49,6 +54,23 @@
 - **Método:** o conteúdo abaixo reflete a estrutura estável e amplamente publicada da nota
   descritiva da OMS sobre dengue. **Trate todo número e toda recomendação como provisórios**
   até a reconciliação com a fonte ao vivo (captura com hash SHA-256 conforme o PLAN.md).
+- **Tentativa de conferência nesta sessão (2026-07-24):** a recuperação ao vivo foi **tentada e
+  não foi possível** (ferramentas de acesso à web não autorizadas nesta execução). Nenhum número
+  ou recomendação foi alterado com base em memória não verificável; o rascunho permanece com as
+  marcas de incerteza de §A. **Nenhuma marca `ambiguous-source` foi baixada nesta sessão.**
+
+### 2.1 Lacunas de cobertura conhecidas (para o(a) revisor(a))
+
+A nota descritiva da OMS contém seções que **não foram reproduzidas** aqui, por não ser possível
+verificá-las sem acesso à fonte ao vivo. Elas devem ser traduzidas e incorporadas na conferência:
+
+| Seção da fonte | Situação neste rascunho | Ação exigida |
+|---|---|---|
+| *Global burden* / carga global e epidemiologia (séries de casos notificados, surtos recentes) | **Ausente** — números epidemiológicos mudam a cada temporada e não podem ser afirmados sem a fonte | Traduzir a partir da fonte ao vivo, com o ano de referência explícito |
+| *Vaccination* / vacinação (vacinas nomeadas, populações-alvo, condições do SAGE) | **Generalizada de propósito** (§5.6) — sem nomear vacinas | Substituir pela redação exata da fonte vigente |
+
+> Essa contenção é deliberada e consistente com as demais traduções já mescladas deste projeto:
+> **não se afirma recomendação de vacina nem número epidemiológico sem a fonte conferida.**
 
 ---
 
@@ -68,7 +90,35 @@ e **não pode** ser relicenciada de forma mais permissiva.
   traz esta licença (algumas páginas/materiais carregam termos próprios) e a **declaração de
   copyright exata** no momento da recuperação.
 
-**Atribuição sugerida (a finalizar com os dados da fonte ao vivo):**
+### 3.1 Cadeia de verificação da licença / Licence verification chain
+
+O critério 4 tem **duas partes**, e elas estão em estados diferentes:
+
+| Parte | Situação | Evidência / responsável |
+|---|---|---|
+| (a) Licença **registrada** e confirmada como **permissiva de tradução**, com atribuição e aviso obrigatórios gravados **verbatim**, e **sem** relicenciamento como CC-BY | ✅ **Cumprida** | `sources/allow-list.yaml`, entrada `who-publications`: `translationAllowed: yes`, `derivativesAllowed: yes`, `isCcBy: false`, `commercialUseAllowed: no`, `requiresDisclaimer: true`, `outputLicense: "CC BY-NC-SA 3.0 IGO … NOT CC-BY; do NOT relicense more permissively"` |
+| (b) **Captura ao vivo** da página específica (bytes + `sha256` + URL de arquivo Wayback) e promoção a `reviewStatus: confirmed` | ❌ **Retida (held)** — *não executável por agente* | Tarefa `vital-info-translations-license-confirm-restricted-001` (risco **alto**), que exige *"a qualified human license/compliance reviewer, NOT an automated agent"* |
+
+**Por que (b) não foi feita aqui.** Não é uma omissão deste rascunho: o projeto **excluiu
+explicitamente** as fontes da OMS do escopo automatizável. A tarefa automatizável
+`vital-info-translations-license-verify-001` determina que *"WHO/custom/ambiguous sources are left
+reviewStatus provisional and listed for the human license-confirmation task (out of scope here)"*.
+Por isso a entrada `who-publications` permanece `reviewStatus: provisional`, com
+`capturedFromLiveFetch: false`, `sha256: null`, `archiveUrl: null` e
+`verifiedBy: "Claude Code drafting agent (automated desk review) — PROVISIONAL"`.
+
+**Consequência prática:** esta tradução pode ser **preparada e revisada**, mas **não pode ser
+publicada** antes de a entrada da OMS ser promovida a `confirmed` por revisor(a) humano(a).
+
+**Atribuição exigida — forma canônica da allow-list (EN, gravar verbatim):**
+
+> Translated from: *Dengue and severe dengue* (fact sheet). Geneva: World Health Organization;
+> [year]. Licence: CC BY-NC-SA 3.0 IGO. Source:
+> <https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue>
+
+*(campo `requiredAttribution` de `who-publications`; preencher `[year]` na conferência ao vivo.)*
+
+**Atribuição em pt-BR (a finalizar com os dados da fonte ao vivo):**
 
 > Traduzido de: World Health Organization. *Dengue and severe dengue* (fact sheet). Genebra:
 > Organização Mundial da Saúde; [ano]. Licença: CC BY-NC-SA 3.0 IGO. Disponível em:
@@ -295,6 +345,8 @@ fortalecimento de capacidades; e elaborando estratégias baseadas em evidências
 - `UNCERTAIN: Transmissão / PIE (§5.5) | term | Conferir os valores "8 a 12 dias" e "25–28 °C" do período de incubação extrínseco contra a fonte atual.`
 - `UNCERTAIN: Diagnóstico e tratamento (§5.4) | negation | Conferir a redação do alerta "evitar AINEs / aspirina" (negação crítica de segurança) — deve permanecer inequívoca.`
 - `UNCERTAIN: Sinais de alarme (§5.3) | cultural/safety | Confirmar que "procurar atendimento médico imediatamente" e a referência ao SAMU 192 estejam adequadas ao contexto de distribuição.`
+- `UNCERTAIN: Carga global (§2.1) | coverage-gap | Seção de epidemiologia/carga global da nota NÃO reproduzida (números sazonais não verificáveis sem a fonte). Traduzir e inserir na conferência, com ano de referência explícito.`
+- `UNCERTAIN: Licença (§3.1) | license | Parte (a) cumprida na allow-list; parte (b) — captura ao vivo + sha256 + Wayback — RETIDA para revisor(a) humano(a) via vital-info-translations-license-confirm-restricted-001. Não publicar antes da promoção a reviewStatus: confirmed.`
 
 ---
 
@@ -312,9 +364,18 @@ fortalecimento de capacidades; e elaborando estratégias baseadas em evidências
 - [ ] **Conferência com a fonte da OMS ao vivo** realizada (levanta a marca `ambiguous-source`).
 - [ ] **Recomendação de vacinação** confirmada na fonte atual (vacina, populações-alvo).
 - [ ] Todas as **marcas de incerteza** (§A) resolvidas (*resolved* ou *accepted-as-is* + justificativa).
+- [ ] **Lacunas de cobertura (§2.1)** fechadas: carga global traduzida; vacinação substituída pela redação da fonte.
 - [ ] **Verificação de licença + atribuição + aviso de tradução** (presença e exatidão; §3–§4).
 - [ ] **Sem relicenciamento indevido** (mantida CC BY-NC-SA 3.0 IGO; **não** CC-BY).
+- [ ] **Entrada `who-publications` promovida a `reviewStatus: confirmed`** na `sources/allow-list.yaml`
+      (com `sha256` e `archiveUrl` não nulos) — **pré-requisito de publicação**, tarefa
+      `vital-info-translations-license-confirm-restricted-001`.
 - [ ] **Aprovação do(a) responsável (maintainer)**.
+
+**Qualificação exigida do(a) revisor(a) 1:** falante nativo(a) de português do Brasil **com
+competência em tradução/redação em saúde** (p. ex. profissional de saúde, tradutor(a) médico(a)
+ou agente comunitário(a) de saúde experiente). **Revisor(a) 2:** independente do(a) primeiro(a),
+com foco em segurança clínica (negações, sinais de alarme, medicamentos contraindicados).
 
 **Sign-off do(a) revisor(a):** ____________________  **Data:** __________  **Qualificação:** __________
 
@@ -357,6 +418,31 @@ license:
   share_alike: true
   mandatory_translation_disclaimer: true   # ver aviso OMS (EN + pt-BR) em §4
   verified: "baseado nos termos publicados da OMS e na allow-list do projeto (reviewStatus: provisional); reconfirmar na fonte ao vivo durante a revisão"
+license_verification:            # ver §3.1 — critério 4 tem duas partes
+  part_a_terms_recorded:
+    status: met
+    evidence: "sources/allow-list.yaml -> who-publications"
+    translation_allowed: true
+    derivatives_allowed: true
+    is_cc_by: false
+    relicensed_more_permissively: false
+    attribution_recorded_verbatim: true
+    disclaimer_recorded_verbatim: true
+  part_b_live_capture:
+    status: held-for-human      # NÃO executável por agente, por decisão do projeto
+    owning_task: vital-info-translations-license-confirm-restricted-001
+    owning_task_risk_tier: high
+    excluded_from_automation_by: vital-info-translations-license-verify-001
+    allow_list_review_status: provisional
+    captured_from_live_fetch: false
+    sha256: null
+    archive_url: null
+    blocks_publication: true
+live_fetch_attempted_this_session: true    # 2026-07-24 — ferramentas de web não autorizadas
+live_fetch_succeeded: false
+coverage_gaps:                   # ver §2.1
+  - "Global burden / epidemiologia — ausente (números sazonais não verificáveis sem a fonte)"
+  - "Vaccination — generalizada de propósito; sem nomear vacinas nem populações-alvo"
 output_license: "CC BY-NC-SA 3.0 IGO (compatível com a fonte — SEM relicenciar como CC-BY)"
 attribution_string: "© World Health Organization. Traduzido da nota descritiva 'Dengue and severe dengue' sob licença CC BY-NC-SA 3.0 IGO. A OMS não endossa esta tradução."
 review:
@@ -375,10 +461,10 @@ notes: "Rascunho. Não distribuir até a assinatura qualificada e a conferência
 
 | Critério | Situação |
 |---|---|
-| Totalidade da guia-fonte traduzida com exatidão | **Rascunho feito** — a reconciliar com a fonte ao vivo |
+| Totalidade da guia-fonte traduzida com exatidão | **Rascunho feito** — 9 seções cobertas; 2 lacunas conhecidas listadas em §2.1; a reconciliar com a fonte ao vivo |
 | Terminologia médica preservada | **Feito** (ver glossário §6; nomes latinos, medicamentos e unidades preservados) |
-| Revisão por revisor(a) qualificado(a) de pt-BR (risco médio) | **NÃO cumprido** — pendente de assinatura (portão bloqueante; 2 revisores) |
-| Licença verificada + atribuição/aviso registrados (sem relicenciar como CC-BY) | **Registrado**: CC BY-NC-SA 3.0 IGO + aviso de tradução da OMS; **a reconfirmar** na fonte ao vivo |
+| Revisão por revisor(a) qualificado(a) de pt-BR (risco médio) | **NÃO cumprido** — portão bloqueante, exige 2 revisores humanos (§7). *Não pode ser satisfeito por uma IA.* |
+| Licença verificada + atribuição/aviso registrados (sem relicenciar como CC-BY) | **(a) cumprida** — termos, atribuição canônica e aviso gravados verbatim; **não** CC-BY. **(b) retida** — captura ao vivo é tarefa humana `…license-confirm-restricted-001`. Ver §3.1 |
 
 *Fim do documento — rascunho pt-BR pendente de revisão qualificada (critério 3 PENDENTE).
 Licença: CC BY-NC-SA 3.0 IGO. © World Health Organization (fonte original).*

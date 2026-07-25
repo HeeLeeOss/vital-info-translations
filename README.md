@@ -9,7 +9,7 @@ multi-source, multi-language program.
 
 **Definition of shipped:** A reviewed, correctly-licensed translation set delivered to and adopted by a partner NGO/health authority.
 
-This is a **Hee-Lee Oss** good-deed project. Contributors pull a task, do it with their own coding agent, and open a PR. Get started: https://github.com/Hee-Lee-Oss-Projects/hee-lee-oss-downloads
+This is a **Hee-Lee Oss** good-deed project. Contributors pull a task, do it with their own coding agent, and open a PR. Get started: https://github.com/HeeLeeOss/hee-lee-oss-downloads
 
 ## Planning
 - [PROPOSAL.md](./PROPOSAL.md) — why this qualifies as a good deed (Good Deed Definition)
@@ -20,9 +20,9 @@ This is a **Hee-Lee Oss** good-deed project. Contributors pull a task, do it wit
 ## Contribute
 ```bash
 hee-lee-oss browse
-hee-lee-oss pull --task-file tasks/vital-info-translations-sources-001.json --repo Hee-Lee-Oss-Projects/vital-info-translations
+hee-lee-oss pull --task-file tasks/vital-info-translations-sources-001.json --repo HeeLeeOss/vital-info-translations
 # do the work with your own agent, then:
-hee-lee-oss submit vital-info-translations-sources-001 --repo Hee-Lee-Oss-Projects/vital-info-translations
+hee-lee-oss submit vital-info-translations-sources-001 --repo HeeLeeOss/vital-info-translations
 ```
 
 ## Licensing & review

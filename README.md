@@ -7,14 +7,15 @@ health, vaccine info, disaster preparedness, water/sanitation) into low-resource
 Extends the existing `health-info-translations` pilot from a single factsheet to a standing,
 multi-source, multi-language program.
 
-> **Paused, December 2026. Do not use or share the translations in `output/`.** They are AI-written drafts of health
-> guidance, and no qualified reviewer has signed off any of them. Most say that the World Health Organization page they
-> name was never opened, so their English text is a reconstruction, not the source.
+> **Paused, December 2026.** This project has no translations to use yet. 23 AI-written drafts were removed: no qualified
+> reviewer had signed off any of them, and most said that the World Health Organization page they named was never opened,
+> so their English text was a reconstruction, not the source. Copies remain in the git history and on old branches. Do not
+> use or share them.
 >
 > Translation work restarts when three things are in place: the real source text with its licence confirmed, a qualified
-> reviewer for the language, and a partner who wants the result. Until then the 23 drafts are marked `review`, and the
-> translation tasks not yet started are in [tasks-paused/](./tasks-paused/), where `hee-lee-oss next` does not look. To
-> restart one, move its file back to `tasks/`.
+> reviewer for the language, and a partner who wants the result. Until then every translation task is in
+> [tasks-paused/](./tasks-paused/), where `hee-lee-oss next` does not look. To restart one, move its file back to
+> `tasks/`.
 
 **Definition of shipped:** A reviewed, correctly-licensed translation set delivered to and adopted by a partner NGO/health authority.
 

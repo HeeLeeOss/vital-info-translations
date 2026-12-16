@@ -7,6 +7,16 @@ health, vaccine info, disaster preparedness, water/sanitation) into low-resource
 Extends the existing `health-info-translations` pilot from a single factsheet to a standing,
 multi-source, multi-language program.
 
+> **Paused, December 2026.** This project has no translations to use yet. 23 AI-written drafts were removed: no qualified
+> reviewer had signed off any of them, and most said that the World Health Organization page they named was never opened,
+> so their English text was a reconstruction, not the source. Copies remain in the git history and on old branches. Do not
+> use or share them.
+>
+> Translation work restarts when three things are in place: the real source text with its licence confirmed, a qualified
+> reviewer for the language, and a partner who wants the result. Until then every translation task is in
+> [tasks-paused/](./tasks-paused/), where `hee-lee-oss next` does not look. To restart one, move its file back to
+> `tasks/`.
+
 **Definition of shipped:** A reviewed, correctly-licensed translation set delivered to and adopted by a partner NGO/health authority.
 
 This is a **Hee-Lee Oss** good-deed project. Contributors pull a task, do it with their own coding agent, and open a PR. Get started: https://github.com/HeeLeeOss/hee-lee-oss-downloads
